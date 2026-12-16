@@ -5,6 +5,9 @@ host {{ item }} {
   fixed-address {{  hostvars[item]['int_ip_addr'] }};
   send host-name "{{ item }}.{{ dhcp_common_domain }}";
   next-server {{ hostvars[item]['dhcp_tftp_server_ip'] }};
+{% if hostvars[item]['gateway'] is defined and hostvars[item]['gateway'] %}
+  option routers {{ hostvars[item]['gateway'] }};
+{% endif %}
 
   if exists user-class and (option user-class = "iPXE"
      or option user-class = "gPXE") {
